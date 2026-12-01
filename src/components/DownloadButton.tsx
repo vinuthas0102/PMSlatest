@@ -28,7 +28,7 @@ export function DownloadButton({
     // Walk up to find the top-level screen container to export.
     // We look for the nearest ancestor that is a fixed-position full-screen
     // overlay, or fall back to the document body.
-    let target: HTMLElement | null = buttonRef.current?.parentElement;
+    let target: HTMLElement | null = buttonRef.current?.parentElement ?? null;
     while (target) {
       const style = window.getComputedStyle(target);
       if (style.position === 'fixed' && style.inset === '0px') break;

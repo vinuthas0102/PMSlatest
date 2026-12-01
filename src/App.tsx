@@ -30,6 +30,15 @@ const DEFAULT_FILTERS: Filters = {
   endMonth: '',
 };
 
+function projectSaveError(action: 'create' | 'update', error: { code?: string }): string {
+  if (error.code === '42501') {
+    return 'The project form was rejected by the server. Please refresh the page and try again.';
+  }
+  return action === 'create'
+    ? 'Could not create the project. Please check the values and try again.'
+    : 'Could not save your changes. Please check the values and try again.';
+}
+
 export default function App() {
   const { user } = useAuth();
 
@@ -225,7 +234,7 @@ function DashboardApp() {
           .eq('id', id);
         if (updateError) {
           console.error('Project update failed', updateError);
-          return { success: false, error: 'Could not save your changes. Please check the values and try again.' };
+          return { success: false, error: projectSaveError('update', updateError) };
         }
       } else {
         const maxSeq = data?.projects.reduce((max, p) => {
@@ -246,14 +255,11 @@ function DashboardApp() {
           .insert(insertPayload);
         if (insertError) {
           console.error('Project insert failed', insertError);
-          return {
-            success: false,
-            error: 'Could not create the project. Please check the values and try again.',
-          };
+          return { success: false, error: projectSaveError('create', insertError) };
         }
       }
 
-      sessionStorage.removeItem('pms_data_v8');
+      sessionStorage.removeItem('pms_data_v9');
       await reload();
       return { success: true };
     } catch (e) {

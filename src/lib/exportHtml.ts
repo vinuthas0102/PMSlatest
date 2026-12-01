@@ -90,7 +90,7 @@ function sanitizeClone(clone: HTMLElement): void {
     const input = el as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
     const value =
       input.tagName === 'SELECT'
-        ? (input as HTMLSelectElement).options[input.selectedIndex]?.text ?? ''
+        ? (input as HTMLSelectElement).options[(input as HTMLSelectElement).selectedIndex]?.text ?? ''
         : input.value ?? '';
     const span = document.createElement('span');
     span.textContent = value;
